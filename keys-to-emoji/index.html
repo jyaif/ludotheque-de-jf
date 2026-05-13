@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Toddler Sensory Playtime</title>
+    <meta name="description" content="A magical sensory playtime game for toddlers. Press keys to reveal fun emojis and move your mouse for colorful sparkling trails!">
+    <!-- Premium Google Font: Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Start / Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="glass-card">
+            <div class="floating-emojis-bg">
+                <span class="bg-emoji" style="--delay: 0s;">🦁</span>
+                <span class="bg-emoji" style="--delay: 1.5s;">🎈</span>
+                <span class="bg-emoji" style="--delay: 3s;">🚀</span>
+                <span class="bg-emoji" style="--delay: 4.5s;">🦄</span>
+            </div>
+            <h1 id="ui-title">Magical Playtime!</h1>
+            <p id="ui-subtitle">Press keys for fun emojis and move your mouse for colorful sparkles!</p>
+            
+            <div class="language-picker-container">
+                <label for="lang-select" class="lang-label" id="ui-lang-label">🌐 Language:</label>
+                <select id="lang-select" class="premium-select">
+                    <option value="en">English (A=🍎)</option>
+                    <option value="es">Español (A=🐝)</option>
+                    <option value="fr">Français (A=✈️)</option>
+                    <option value="de">Deutsch (A=🍎)</option>
+                    <option value="it">Italiano (A=🐝)</option>
+                    <option value="pt">Português (A=🐝)</option>
+                </select>
+            </div>
+
+            <button id="start-button" class="premium-btn">
+                <span class="btn-text" id="ui-start-btn">Start Playing!</span>
+                <span class="btn-icon">✨</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Game Area -->
+    <div id="game-screen" class="screen">
+        <div id="emoji-container"></div>
+        <div id="mouse-trail-container"></div>
+        <div class="game-ui">
+            <button id="exit-button" class="subtle-btn" title="Exit to Menu"><span id="ui-exit-btn">🏠 Exit</span></button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

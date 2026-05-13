@@ -1,0 +1,274 @@
+/* Core Reset and Base Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Fredoka', sans-serif;
+    overflow: hidden;
+    background-color: #0a091d;
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Splash Screen Styling */
+#splash-screen {
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Premium Card */
+.glass-card {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    padding: 3rem 2rem;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.glass-card h1 {
+    font-size: 3.5rem;
+    color: #2b2d42;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.6);
+    font-weight: 700;
+}
+
+.glass-card p {
+    font-size: 1.4rem;
+    color: #4a4e69;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+/* Floating Background Emojis in Splash */
+.floating-emojis-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.bg-emoji {
+    position: absolute;
+    font-size: 3.5rem;
+    opacity: 0.4;
+    animation: floatEmoji 6s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+}
+
+.bg-emoji:nth-child(1) { top: 10%; left: 10%; }
+.bg-emoji:nth-child(2) { top: 15%; right: 12%; }
+.bg-emoji:nth-child(3) { bottom: 12%; left: 15%; }
+.bg-emoji:nth-child(4) { bottom: 15%; right: 10%; }
+
+@keyframes floatEmoji {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-25px) rotate(15deg); }
+}
+
+/* Premium Start Button */
+.premium-btn {
+    border: none;
+    outline: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.8rem;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff5e62, #ff9966);
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 94, 98, 0.5);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    animation: pulseBtn 2s infinite;
+}
+
+.premium-btn:hover {
+    transform: scale(1.08) translateY(-3px);
+    box-shadow: 0 15px 35px rgba(255, 94, 98, 0.7);
+    background: linear-gradient(135deg, #ff6a6e, #ffa373);
+}
+
+.premium-btn:active {
+    transform: scale(0.95);
+}
+
+@keyframes pulseBtn {
+    0% { box-shadow: 0 0 0 0 rgba(255, 94, 98, 0.7); }
+    70% { box-shadow: 0 0 0 25px rgba(255, 94, 98, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 94, 98, 0); }
+}
+
+/* Game Screen Styling */
+#game-screen {
+    background: radial-gradient(circle at center, #1f1c3c 0%, #0a091d 100%);
+    cursor: crosshair;
+}
+
+/* Containers */
+#emoji-container, #mouse-trail-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Dynamically Spawned Emojis */
+.game-emoji {
+    position: absolute;
+    user-select: none;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    animation: emojiPopAndFade 2.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+}
+
+@keyframes emojiPopAndFade {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(var(--start-rotation));
+        opacity: 1;
+    }
+    15% {
+        transform: translate(-50%, -50%) scale(var(--target-scale)) rotate(var(--mid-rotation));
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--move-x)), calc(-50% + var(--move-y))) scale(calc(var(--target-scale) * 1.2)) rotate(var(--end-rotation));
+        opacity: 0;
+    }
+}
+
+/* Mouse Trail Particles */
+.trail-particle {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    animation: particleFade 1s ease-out forwards;
+}
+
+@keyframes particleFade {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--drift-x)), calc(-50% + var(--drift-y))) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Game UI Overlay */
+.game-ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.subtle-btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.6);
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.subtle-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+/* Language Selector Styling */
+.language-picker-container {
+    margin-bottom: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.lang-label {
+    font-size: 1.2rem;
+    color: #2b2d42;
+    font-weight: 600;
+}
+
+.premium-select {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2b2d42;
+    background: #ffffff;
+    border: 2px solid #ff9a9e;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.premium-select:hover, .premium-select:focus {
+    border-color: #ff5e62;
+    box-shadow: 0 0 10px rgba(255, 94, 98, 0.3);
+}
+
