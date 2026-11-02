@@ -142,6 +142,7 @@ const uiStrings = {
         title: "Magical Playtime!",
         subtitle: "Press keys for fun emojis and move your mouse for colorful sparkles!",
         langLabel: "🌐 Language:",
+        layoutLabel: "⌨️ Keyboard:",
         startBtn: "Start Playing!",
         exitBtn: "🏠 Exit"
     },
@@ -149,6 +150,7 @@ const uiStrings = {
         title: "¡Juego Mágico!",
         subtitle: "¡Presiona teclas para ver emojis y mueve el ratón para crear chispas de colores!",
         langLabel: "🌐 Idioma:",
+        layoutLabel: "⌨️ Teclado:",
         startBtn: "¡Empezar a Jugar!",
         exitBtn: "🏠 Salir"
     },
@@ -156,6 +158,7 @@ const uiStrings = {
         title: "Jeu Magique !",
         subtitle: "Appuyez sur les touches pour des emojis et bougez la souris pour des étincelles !",
         langLabel: "🌐 Langue :",
+        layoutLabel: "⌨️ Clavier :",
         startBtn: "Commencer le Jeu !",
         exitBtn: "🏠 Quitter"
     },
@@ -163,6 +166,7 @@ const uiStrings = {
         title: "Magische Spielzeit!",
         subtitle: "Drücke Tasten für lustige Emojis und bewege die Maus für buntes Funkeln!",
         langLabel: "🌐 Sprache:",
+        layoutLabel: "⌨️ Tastatur:",
         startBtn: "Spiel Starten!",
         exitBtn: "🏠 Beenden"
     },
@@ -170,6 +174,7 @@ const uiStrings = {
         title: "Gioco Magico!",
         subtitle: "Premi i tasti per vedere le emoji e muovi il mouse per creare scintille colorate!",
         langLabel: "🌐 Lingua:",
+        layoutLabel: "⌨️ Tastiera:",
         startBtn: "Inizia a Giocare!",
         exitBtn: "🏠 Esci"
     },
@@ -177,10 +182,36 @@ const uiStrings = {
         title: "Brincadeira Mágica!",
         subtitle: "Pressione as teclas para ver emojis e mova o mouse para brilhos coloridos!",
         langLabel: "🌐 Idioma:",
+        layoutLabel: "⌨️ Teclado:",
         startBtn: "Começar a Brincar!",
         exitBtn: "🏠 Sair"
     }
 };
+
+// Forced layouts: keys whose letter differs from the QWERTY position they sit on
+// (event.code names QWERTY positions). The 'auto' layout has no entry: it trusts the OS.
+const layoutOverrides = {
+    qwerty: {},
+    azerty: {
+        'KeyQ': 'a', 'KeyW': 'z', 'KeyA': 'q', 'KeyZ': 'w',
+        'Semicolon': 'm', 'KeyM': ','
+    }
+};
+
+// Resolve a key press to its dictionary key.
+function resolveKey(event) {
+    const code = event.code || '';
+    // The number row is read by position in every mode, so digits on the
+    // AZERTY top row map to 0-9 rather than & é " ' etc.
+    if (code.startsWith('Digit')) return code.slice(5);
+
+    const overrides = layoutOverrides[currentLayout];
+    if (overrides) {
+        if (overrides[code]) return overrides[code];
+        if (code.startsWith('Key')) return code.slice(3).toLowerCase();
+    }
+    return event.key.toLowerCase();
+}
 
 // Fun generic fallback array if key is not found
 const fallbackEmojis = ['🚁', '🦖', '🦕', '🐠', '🌻', '☀️', '🎁', '⚽', '🎺', '🧸', '🐥', '🐬'];
@@ -193,18 +224,21 @@ const exitBtn = document.getElementById('exit-button');
 const emojiContainer = document.getElementById('emoji-container');
 const mouseTrailContainer = document.getElementById('mouse-trail-container');
 const langSelect = document.getElementById('lang-select');
+const layoutSelect = document.getElementById('layout-select');
 
 function updateUI() {
     const strings = uiStrings[currentLanguage] || uiStrings.en;
     const titleEl = document.getElementById('ui-title');
     const subtitleEl = document.getElementById('ui-subtitle');
     const langLabelEl = document.getElementById('ui-lang-label');
+    const layoutLabelEl = document.getElementById('ui-layout-label');
     const startBtnEl = document.getElementById('ui-start-btn');
     const exitBtnEl = document.getElementById('ui-exit-btn');
 
     if (titleEl) titleEl.textContent = strings.title;
     if (subtitleEl) subtitleEl.textContent = strings.subtitle;
     if (langLabelEl) langLabelEl.textContent = strings.langLabel;
+    if (layoutLabelEl) layoutLabelEl.textContent = strings.layoutLabel;
     if (startBtnEl) startBtnEl.textContent = strings.startBtn;
     if (exitBtnEl) exitBtnEl.textContent = strings.exitBtn;
 }
@@ -218,6 +252,16 @@ if (langSelect) {
         currentLanguage = e.target.value;
         localStorage.setItem('toddler_game_lang', currentLanguage);
         updateUI();
+    });
+}
+
+// Manage Selected Keyboard Layout with localStorage Persistence
+let currentLayout = localStorage.getItem('toddler_game_layout') || 'auto';
+if (layoutSelect) {
+    layoutSelect.value = currentLayout;
+    layoutSelect.addEventListener('change', (e) => {
+        currentLayout = e.target.value;
+        localStorage.setItem('toddler_game_layout', currentLayout);
     });
 }
 
@@ -292,7 +336,7 @@ window.addEventListener('keydown', (event) => {
     }
 
     // Retrieve mapped emoji based on selected language
-    const keyLower = event.key.toLowerCase();
+    const keyLower = resolveKey(event);
     const activeDict = languageDictionaries[currentLanguage] || languageDictionaries.en;
     let chosenEmoji = activeDict[keyLower];
     if (!chosenEmoji) {

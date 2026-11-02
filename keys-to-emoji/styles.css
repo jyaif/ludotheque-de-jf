@@ -236,8 +236,15 @@ body, html {
 }
 
 /* Language Selector Styling */
-.language-picker-container {
+.pickers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
     margin-bottom: 2rem;
+}
+
+.language-picker-container {
     display: inline-flex;
     align-items: center;
     gap: 0.8rem;
