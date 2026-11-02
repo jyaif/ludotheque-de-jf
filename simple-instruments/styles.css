@@ -1,0 +1,220 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    color: #ffffff;
+    background: radial-gradient(circle at center, #1f1c3c 0%, #0a091d 100%);
+}
+
+.stage {
+    width: min(100%, 1200px);
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.instrument h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Each instrument lines up with its keyboard row: 12, 11 and 10 keys, staggered like real keys. */
+.row {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    touch-action: none;
+}
+
+.row-1 {
+    width: 100%;
+    height: clamp(110px, 27vh, 240px);
+}
+
+.row-2 {
+    width: calc(100% * 11 / 12);
+    margin-left: calc(100% * 0.25 / 12);
+    height: clamp(90px, 22vh, 190px);
+}
+
+.row-3 {
+    width: calc(100% * 10 / 12);
+    margin-left: calc(100% * 0.75 / 12);
+    height: clamp(70px, 18vh, 150px);
+}
+
+/* Zero specificity, so each instrument's styles below win without !important */
+:where(.row button) {
+    appearance: none;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Piano */
+#piano {
+    gap: 2px;
+    padding: 8px 8px 0;
+    background: #2b1a14;
+    border-radius: 10px 10px 4px 4px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.piano-key {
+    background: linear-gradient(#f4f1ea, #ffffff);
+    border-radius: 0 0 6px 6px;
+    box-shadow: inset 0 -8px 0 #d9d4c8;
+    transition: transform 0.05s;
+    transform-origin: top;
+}
+
+.piano-key.pressed {
+    background: linear-gradient(#ffd9a0, #ffc06a);
+    box-shadow: inset 0 -3px 0 #d99a4a;
+    transform: scaleY(0.98);
+}
+
+/* Decorative only: clicks fall through to the white key underneath. */
+.piano-black-key {
+    position: absolute;
+    top: 8px;
+    width: 4.6%;
+    height: 58%;
+    transform: translateX(-50%);
+    background: linear-gradient(#3a3a3a, #111111);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Xylophone */
+#xylophone {
+    align-items: center;
+    gap: 6px;
+}
+
+/* The two rails the bars rest on */
+#xylophone::before,
+#xylophone::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 8px;
+    border-radius: 4px;
+    background: #7a5230;
+}
+
+#xylophone::before { top: 26%; clip-path: polygon(0 0, 100% 40%, 100% 60%, 0 100%); }
+#xylophone::after { bottom: 26%; clip-path: polygon(0 0, 100% 40%, 100% 60%, 0 100%); }
+
+.xylophone-bar {
+    position: relative;
+    z-index: 1;
+    height: var(--length);
+    background: hsl(var(--hue), 85%, 60%);
+    border-radius: 10px;
+    box-shadow: inset 0 -6px 0 hsl(var(--hue), 85%, 45%), 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: filter 0.05s;
+}
+
+.xylophone-bar.pressed {
+    filter: brightness(1.35);
+    box-shadow: inset 0 -2px 0 hsl(var(--hue), 85%, 45%), 0 0 22px hsl(var(--hue), 90%, 65%);
+}
+
+/* Drums */
+.drum-cell {
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.drum {
+    position: relative;
+    width: calc(var(--size) * min(100cqw, 100cqh));
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 5px solid var(--rim);
+    background: radial-gradient(circle at 40% 35%, #ffffff, #e6e2d6);
+    color: #2b2d42;
+    font-size: clamp(0.5rem, 13cqmin, 0.95rem);
+    line-height: 1;
+    font-weight: 600;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
+    transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.drum.cymbal {
+    border-width: 1px;
+    background: repeating-radial-gradient(circle, #f2c94c 0 3px, #d9a92f 3px 6px);
+}
+
+.drum.percussion {
+    background: radial-gradient(circle at 40% 35%, #a1c4fd, #6f9bea);
+}
+
+.drum.pressed {
+    transform: scale(0.92);
+    box-shadow: 0 0 20px var(--rim);
+}
+
+/* Expanding ring spawned on each hit */
+.ripple {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 3px solid var(--rim);
+    pointer-events: none;
+}
+
+/* Fullscreen button */
+.fullscreen-button {
+    position: fixed;
+    top: 0.8rem;
+    right: 1.5rem;
+    z-index: 10;
+    padding: 0.4rem 1rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.fullscreen-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.fullscreen-button[hidden] {
+    display: none;
+}

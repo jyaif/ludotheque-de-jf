@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Simple Instruments</title>
+    <meta name="description" content="Play a piano, a xylophone and a drum kit with the three letter rows of your keyboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="fullscreen-button" class="fullscreen-button" type="button" hidden>⛶ Fullscreen</button>
+
+    <main class="stage">
+        <section class="instrument">
+            <h2>🎹 Piano</h2>
+            <div id="piano" class="row row-1"></div>
+        </section>
+        <section class="instrument">
+            <h2>🌈 Xylophone</h2>
+            <div id="xylophone" class="row row-2"></div>
+        </section>
+        <section class="instrument">
+            <h2>🥁 Drums</h2>
+            <div id="drums" class="row row-3"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
